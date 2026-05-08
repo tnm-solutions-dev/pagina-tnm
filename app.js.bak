@@ -1,0 +1,387 @@
+const projects = [
+    {
+        id: 'menumaster',
+        name: 'MenuMaster',
+        tagline: 'Sistema completo de gestión de pedidos',
+        description: 'Plataforma completa de gestión de pedidos para cantinas empresariales y establecimientos de comida. Interfaz intuitiva para clientes y panel administrativo robusto con métricas en tiempo real, gestión de inventario y análisis de tendencias de consumo.',
+        tech: ['React', 'TypeScript', 'Firebase', 'Material-UI'],
+        year: '2026',
+        images: [
+            'imagenes/mMaster/mMaster-1.png',
+            'imagenes/mMaster/mMaster-2.png',
+            'imagenes/mMaster/mMaster-3.png',
+            'imagenes/mMaster/mMaster-4.png'
+        ],
+        logo: '🍽️'
+    },
+    {
+        id: 'viandify',
+        name: 'Viandify',
+        tagline: 'Gestión moderna de pedidos de viandas',
+        description: 'Plataforma web moderna que digitaliza la gestión completa de pedidos de viandas para empresas. Permite a los administradores configurar menús diarios y a los empleados realizar sus pedidos de forma simple e intuitiva, incluyendo confirmación de entregas sin necesidad de autenticación.',
+        tech: ['React', 'Vite', 'Firebase', 'Cloudflare Workers'],
+        year: '2026',
+        images: [
+            'imagenes/Viandify/viandify-1.png',
+            'imagenes/Viandify/viandify-2.png',
+            'imagenes/Viandify/viandify-3.png',
+            'imagenes/Viandify/viandify-4.png',
+            'imagenes/Viandify/viandify-5.png',
+            'imagenes/Viandify/viandify-6.png'
+        ],
+        logo: '🍱'
+    },
+    {
+        id: 'vitrino',
+        name: 'Vitrino',
+        tagline: 'Catálogo digital para tu negocio',
+        description: 'Sistema completo de gestión y exhibición de productos que combina un panel de administración profesional con un catálogo público atractivo. Permite a los negocios gestionar sus productos con imágenes optimizadas, categorías personalizables y configuración de marca, todo servido desde la nube sin necesidad de servidores propios.',
+        tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
+        year: '2026',
+        images: [
+            'imagenes/Vitrino/Vitrino-1.png',
+            'imagenes/Vitrino/Vitrino-2.png',
+            'imagenes/Vitrino/Vitrino-3.png',
+            'imagenes/Vitrino/Vitrino-4.png'
+        ],
+        logo: '🏪'
+    },
+    {
+        id: 'vendora',
+        name: 'Vendora',
+        tagline: 'Tu tienda online completa',
+        description: 'Plataforma de comercio electrónico full-stack que incluye un panel de administración avanzado y una tienda online moderna. Permite a cualquier negocio crear su propia tienda en línea con gestión de productos, pedidos, pagos integrados (Mercado Pago, UALA, Modo), y diseño completamente personalizable.',
+        tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
+        year: '2026',
+        images: [
+            'imagenes/Vendora/Vendora (1).png',
+            'imagenes/Vendora/Vendora (2).png',
+            'imagenes/Vendora/Vendora (3).png',
+            'imagenes/Vendora/Vendora (4).png',
+            'imagenes/Vendora/Vendora (5).png',
+            'imagenes/Vendora/Vendora (6).png',
+            'imagenes/Vendora/Vendora (7).png',
+            'imagenes/Vendora/Vendora (8).png',
+            'imagenes/Vendora/Vendora (9).png',
+            'imagenes/Vendora/Vendora (10).png'
+        ],
+        logo: '<image src="imagenes/Vendora/logoVendora.webp" alt="Logo de Vendora">'
+    },
+    {
+        id: 'vendora-scp',
+        name: 'Vendora SCP',
+        tagline: 'Control de Stock y Ventas',
+        description: 'Sistema de control de stock y ventas para negocios que buscan una solución sencilla pero potente. Permite gestionar productos, registrar ventas, controlar inventario en tiempo real y generar reportes básicos, todo con una interfaz limpia y fácil de usar. Compatible con Vendora para una experiencia de comercio electrónico completa.',
+        tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
+        year: '2026',
+        images: [
+            'imagenes/Vendora-SCP/Vendora-SCP (1).png',
+            'imagenes/Vendora-SCP/Vendora-SCP (2).png',
+            'imagenes/Vendora-SCP/Vendora-SCP (3).png',
+            'imagenes/Vendora-SCP/Vendora-SCP (4).png',
+            'imagenes/Vendora-SCP/Vendora-SCP (5).png',
+            'imagenes/Vendora-SCP/Vendora-SCP (6).png'
+        ],
+        logo: '<image src="imagenes/Vendora-SCP/logoVendoraSCP.webp" alt="Logo de Vendora SCP">'
+    },
+    {
+        id: 'gestium',
+        name: 'Gestium',
+        tagline: 'Gestión empresarial inteligente',
+        description: 'Sistema integral de gestión empresarial que centraliza operaciones, inventario, ventas y reportes. Diseñado para pequeñas y medianas empresas que buscan optimizar sus procesos administrativos con una solución moderna y escalable.',
+        tech: ['React', 'TypeScript', 'Firebase', 'Material-UI'],
+        year: '2026',
+        images: [
+            'imagenes/Gestium/Gestium (1).png',
+            'imagenes/Gestium/Gestium (2).png',
+            'imagenes/Gestium/Gestium (3).png',
+            'imagenes/Gestium/Gestium (4).png',
+            'imagenes/Gestium/Gestium (5).png',
+            'imagenes/Gestium/Gestium (6).png',
+            'imagenes/Gestium/Gestium (7).png',
+            'imagenes/Gestium/Gestium (8).png',
+            'imagenes/Gestium/Gestium (9).png'
+        ],
+        logo: '📊'
+    }
+];
+
+const clients = [
+    {
+        nombre: "MIT ESTAMPADOS",
+        sistemas: [
+            { nombre: "Vendora", url: "https://mit-estampados.vercel.app/" },
+            { nombre: "Gestium" }
+        ],
+        logo: "imagenes/Clientes/logoMIT.png",
+        descripcion: "Estampados y Sublimaciones"
+    }
+];
+
+function navigate(path) {
+    history.pushState(null, null, path);
+    renderPage();
+}
+
+function renderHome() {
+    return `
+        <header class="hero">
+            <div class="hero-container">
+                <div class="hero-badge">Desarrollo Web & Apps</div>
+                <h1 class="hero-title">
+                    Construyendo
+                    <span class="hero-title-highlight">soluciones digitales</span>
+                    que resuelven problemas reales
+                </h1>
+                <p class="hero-description">
+                    Especializado en aplicaciones web modernas con React, TypeScript y Firebase.
+                    Desde sistemas de gestión hasta plataformas de pedidos en línea.
+                </p>
+                <a href="#proyectos" class="hero-cta">
+                    <span>Ver proyectos</span>
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+            <div class="hero-decoration"></div>
+        </header>
+
+        <section class="projects" id="proyectos">
+            <div class="projects-container">
+                <div class="section-header">
+                    <h2 class="section-title">Proyectos seleccionados</h2>
+                    <p class="section-subtitle">Soluciones que he desarrollado para diferentes necesidades</p>
+                </div>
+
+                <div class="projects-grid">
+                    ${projects.map(project => `
+                        <article class="project-card">
+                            <div class="project-visual">
+                                <img src="${project.images[0]}" alt="${project.name}" loading="lazy">
+                                <div class="project-logo">${project.logo}</div>
+                            </div>
+                            <div class="project-content">
+                                <div class="project-meta">
+                                    <span class="project-tag">Web App</span>
+                                    <span class="project-year">${project.year}</span>
+                                </div>
+                                <h3 class="project-title" id="${project.id}">${project.name}</h3>
+                                <p class="project-tagline">${project.tagline}</p>
+                                <button class="project-cta" data-project="${project.id}">
+                                    Ver más
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+            </div>
+        </section>
+
+        <section class="clients" id="clientes">
+            <div class="clients-container">
+                <div class="section-header">
+                    <h2 class="section-title">Clientes</h2>
+                    <p class="section-subtitle">Negocios que confían en mis soluciones</p>
+                </div>
+                <div class="clients-grid">
+                    ${clients.map(client => `
+                        <div class="client-card">
+                            <div class="client-logo">
+                                ${client.logo.startsWith('imagenes/') 
+                                    ? `<img src="${client.logo}" alt="${client.nombre}">` 
+                                    : `<div class="client-logo-placeholder">${client.logo}</div>`}
+                            </div>
+                            <div class="client-content">
+                                <h3 class="client-name">${client.nombre}</h3>
+                                <div class="client-systems">
+                                    ${client.sistemas.map(sistema => 
+                                        sistema.url 
+                                            ? `<a href="${sistema.url}" target="_blank" rel="noopener" class="system-badge">${sistema.nombre}</a>`
+                                            : `<span class="system-badge">${sistema.nombre}</span>`
+                                    ).join('')}
+                                </div>
+                                <p class="client-description">${client.descripcion}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <div class="footer-logo">TNM</div>
+                    <p class="footer-tagline">Soluciones digitales a medida</p>
+                </div>
+                <div class="footer-info">© 2026 TNM Solutions</div>
+            </div>
+        </footer>
+    `;
+}
+
+function renderProject(projectId) {
+    const project = projects.find(p => p.id === projectId);
+    
+    if (!project) {
+        navigate('/');
+        return '';
+    }
+
+    return `
+        <div class="project-page">
+            <div class="project-page-header">
+                <button class="back-button" onclick="history.back()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 10H5M10 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Volver
+                </button>
+            </div>
+
+            <div class="project-page-content">
+                <div class="project-page-intro">
+                    <div class="project-page-logo">${project.logo}</div>
+                    <h1 class="project-page-title">${project.name}</h1>
+                    <p class="project-page-subtitle">${project.tagline}</p>
+                    <div class="project-page-meta">
+                        <span class="project-tag">Web App</span>
+                        <span class="project-year">${project.year}</span>
+                    </div>
+                </div>
+
+                <div class="project-page-description">
+                    <h2>Sobre el proyecto</h2>
+                    <p>${project.description}</p>
+                </div>
+
+                <div class="project-page-tech">
+                    <h2>Tecnologías</h2>
+                    <div class="tech-grid">
+                        ${project.tech.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="project-page-gallery">
+                    <h2>Galería</h2>
+                    <div class="gallery-container">
+                        <div class="gallery-main">
+                            <button class="gallery-nav gallery-prev">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <div class="gallery-slides">
+                                ${project.images.map((img, i) => `
+                                    <div class="gallery-slide ${i === 0 ? 'active' : ''}">
+                                        <img src="${img}" alt="${project.name} - Captura ${i + 1}" loading="lazy">
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <button class="gallery-nav gallery-next">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="gallery-thumbs">
+                            ${project.images.map((img, i) => `
+                                <button class="gallery-thumb ${i === 0 ? 'active' : ''}" data-index="${i}">
+                                    <img src="${img}" alt="Miniatura ${i + 1}" loading="lazy">
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderPage() {
+    const app = document.getElementById('app');
+    const path = window.location.pathname;
+    
+    if (path === '/' || path === '/index.html') {
+        app.innerHTML = renderHome();
+        attachHomeListeners();
+    } else {
+        const projectId = path.replace('/', '');
+        app.innerHTML = renderProject(projectId);
+        attachGalleryListeners();
+    }
+
+    animateOnScroll();
+}
+
+function attachHomeListeners() {
+    document.querySelectorAll('[data-project]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const projectId = e.currentTarget.dataset.project;
+            navigate('/' + projectId);
+        });
+    });
+}
+
+function attachGalleryListeners() {
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.gallery-slide');
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+    
+    function showSlide(index) {
+        if (index >= slides.length) currentSlide = 0;
+        else if (index < 0) currentSlide = slides.length - 1;
+        else currentSlide = index;
+
+        slides.forEach(s => s.classList.remove('active'));
+        thumbs.forEach(t => t.classList.remove('active'));
+        
+        slides[currentSlide].classList.add('active');
+        thumbs[currentSlide].classList.add('active');
+    }
+
+    document.querySelector('.gallery-prev')?.addEventListener('click', () => {
+        showSlide(currentSlide - 1);
+    });
+
+    document.querySelector('.gallery-next')?.addEventListener('click', () => {
+        showSlide(currentSlide + 1);
+    });
+
+    thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => showSlide(index));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+    });
+}
+
+function animateOnScroll() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.project-card, .client-card').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+window.addEventListener('popstate', renderPage);
+document.addEventListener('DOMContentLoaded', renderPage);
+
+document.addEventListener('click', (e) => {
+    if (e.target.matches('[data-link]')) {
+        e.preventDefault();
+        navigate(e.target.href);
+    }
+});
