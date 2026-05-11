@@ -109,7 +109,25 @@ const projects = [
         ],
         logo: '📊',
         related: ['vendora-scp', 'lookerapp']
-    }
+    },
+    {
+        id: 'agendaplus',
+        name: 'AgendaPlus',
+        tagline: 'Plataforma inteligente de turnos',
+        description: 'Plataforma inteligente de reservas y gestión de turnos diseñada para profesionales y negocios de servicios. Permite administrar horarios, clientes, reservas y notificaciones en tiempo real, adaptándose a rubros como barberías, peluquerías, spas, tatuadores, manicuristas, peluquerías caninas y más.',        tech: ['React', 'Vite', 'Firebase', 'Firestore', 'Cloudflare Workers'],
+        year: '2026',
+        images: [
+            'imagenes/AgendaPlus/AgendaPlus (1).png',
+            'imagenes/AgendaPlus/AgendaPlus (2).png',
+            'imagenes/AgendaPlus/AgendaPlus (3).png',
+            'imagenes/AgendaPlus/AgendaPlus (4).png',
+            'imagenes/AgendaPlus/AgendaPlus (5).png',
+            'imagenes/AgendaPlus/AgendaPlus (6).png',
+            'imagenes/AgendaPlus/AgendaPlus (7).png'
+        ],
+        logo: '<img src="imagenes/AgendaPlus/logoAgendaPlus.webp" alt="Logo de AgendaPlus">',
+        related: ['']
+    },   
 ];
 
 const clients = [
