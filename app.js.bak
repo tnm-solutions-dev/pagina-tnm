@@ -32,17 +32,17 @@ const projects = [
         logo: '🍱'
     },
     {
-        id: 'vitrino',
-        name: 'Vitrino',
+        id: 'lookerapp',
+        name: 'LookerApp',
         tagline: 'Catálogo digital para tu negocio',
         description: 'Sistema completo de gestión y exhibición de productos que combina un panel de administración profesional con un catálogo público atractivo. Permite a los negocios gestionar sus productos con imágenes optimizadas, categorías personalizables y configuración de marca, todo servido desde la nube sin necesidad de servidores propios.',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
         year: '2026',
         images: [
-            'imagenes/Vitrino/Vitrino-1.png',
-            'imagenes/Vitrino/Vitrino-2.png',
-            'imagenes/Vitrino/Vitrino-3.png',
-            'imagenes/Vitrino/Vitrino-4.png'
+            'imagenes/LookerApp/LookerApp-1.png',
+            'imagenes/LookerApp/LookerApp-2.png',
+            'imagenes/LookerApp/LookerApp-3.png',
+            'imagenes/LookerApp/LookerApp-4.png'
         ],
         logo: '🏪'
     },

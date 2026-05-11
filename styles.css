@@ -552,9 +552,9 @@ body {
 }
 
 .project-page-logo img {
-    height: 3.5rem;
+    height: 5.5rem;
     width: auto;
-    max-width: 160px;
+    max-width: 180px;
     object-fit: contain;
 }
 

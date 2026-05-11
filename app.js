@@ -12,8 +12,8 @@ const projects = [
             'imagenes/mMaster/mMaster-3.png',
             'imagenes/mMaster/mMaster-4.png'
         ],
-        logo: '🍽️',
-        related: ['viandify', 'vitrino']
+        logo: '<img src="imagenes/mMaster/logoMmaster.webp" alt="Logo de MenuMaster">',
+        related: ['viandify', 'lookerapp']
     },
     {
         id: 'viandify',
@@ -31,22 +31,22 @@ const projects = [
             'imagenes/Viandify/viandify-6.png'
         ],
         logo: '🍱',
-        related: ['menumaster', 'vitrino']
+        related: ['menumaster', 'lookerapp']
     },
     {
-        id: 'vitrino',
-        name: 'Vitrino',
-        tagline: 'Catálogo digital para tu negocio',
-        description: 'Sistema completo de gestión y exhibición de productos que combina un panel de administración profesional con un catálogo público atractivo. Permite a los negocios gestionar sus productos con imágenes optimizadas, categorías personalizables y configuración de marca, todo servido desde la nube sin necesidad de servidores propios.',
+        id: 'lookerapp',
+        name: 'LookerApp',
+        tagline: 'LookerApp: Mirá, elegí y gestioná',
+        description: 'Plataforma integral para crear catálogos y cartas digitales de alto impacto. Con LookerApp, los negocios centralizan su inventario en un panel profesional y lo exhiben mediante una interfaz pública optimizada. Una solución Cloud-native que permite configurar tu identidad de marca y servir tus productos al instante, sin servidores ni complicaciones.',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
         year: '2026',
         images: [
-            'imagenes/Vitrino/Vitrino-1.png',
-            'imagenes/Vitrino/Vitrino-2.png',
-            'imagenes/Vitrino/Vitrino-3.png',
-            'imagenes/Vitrino/Vitrino-4.png'
+            'imagenes/LookerApp/LookerApp-1.png',
+            'imagenes/LookerApp/LookerApp-2.png',
+            'imagenes/LookerApp/LookerApp-3.png',
+            'imagenes/LookerApp/LookerApp-4.png'
         ],
-        logo: '🏪',
+        logo: '<img src="imagenes/LookerApp/logoLooker.webp" alt="Logo de LookerApp">',
         related: ['vendora', 'vendora-scp']
     },
     {
@@ -69,7 +69,7 @@ const projects = [
             'imagenes/Vendora/Vendora (10).png'
         ],
         logo: '<img src="imagenes/Vendora/logoVendora.webp" alt="Logo de Vendora">',
-        related: ['vendora-scp', 'vitrino']
+        related: ['vendora-scp', 'lookerapp']
     },
     {
         id: 'vendora-scp',
@@ -108,7 +108,7 @@ const projects = [
             'imagenes/Gestium/Gestium (9).png'
         ],
         logo: '📊',
-        related: ['vendora-scp', 'vitrino']
+        related: ['vendora-scp', 'lookerapp']
     }
 ];
 
