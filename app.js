@@ -44,7 +44,13 @@ const projects = [
             'imagenes/LookerApp/LookerApp-1.png',
             'imagenes/LookerApp/LookerApp-2.png',
             'imagenes/LookerApp/LookerApp-3.png',
-            'imagenes/LookerApp/LookerApp-4.png'
+            'imagenes/LookerApp/LookerApp-4.png',
+            'imagenes/LookerApp/LookerApp-5.png',
+            'imagenes/LookerApp/LookerApp-6.png',
+            'imagenes/LookerApp/LookerApp-7.png',
+            'imagenes/LookerApp/LookerApp-8.png',
+            'imagenes/LookerApp/LookerApp-9.png',
+            'imagenes/LookerApp/LookerApp-10.png'
         ],
         logo: '<img src="imagenes/LookerApp/logoLooker.webp" alt="Logo de LookerApp">',
         related: ['vendora', 'vendora-scp']
