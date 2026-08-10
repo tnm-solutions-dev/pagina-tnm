@@ -59,7 +59,7 @@ const projects = [
         id: 'vendora',
         name: 'Vendora',
         tagline: 'Tu tienda online completa',
-        description: 'Plataforma de comercio electrónico full-stack que incluye un panel de administración avanzado y una tienda online moderna. Permite a cualquier negocio crear su propia tienda en línea con gestión de productos, pedidos, pagos integrados (Mercado Pago, UALA, Modo), y diseño completamente personalizable. Compatible con [Vendora SCP](#vendora-scp) para una ventas en local.',
+        description: 'Plataforma de comercio electrónico full-stack que incluye un panel de administración avanzado y una tienda online moderna. Permite a cualquier negocio crear su propia tienda en línea con gestión de productos, pedidos, pagos integrados (Mercado Pago, UALA, Modo), y diseño completamente personalizable.',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
         year: '2026',
         images: [
@@ -76,7 +76,7 @@ const projects = [
         ],
         logo: '<img src="imagenes/Vendora/logoVendora.webp" alt="Logo de Vendora">',
         related: ['vendora-scp', 'lookerapp']
-    },
+    },/*
     {
         id: 'vendora-scp',
         name: 'Vendora SCP',
@@ -94,7 +94,7 @@ const projects = [
         ],
         logo: '<img src="imagenes/Vendora-SCP/logoVendoraSCP.webp" alt="Logo de Vendora SCP">',
         related: ['vendora', 'gestium']
-    },
+    },*/
     {
         id: 'gestium',
         name: 'Gestium',
@@ -113,14 +113,14 @@ const projects = [
             'imagenes/Gestium/Gestium (8).png',
             'imagenes/Gestium/Gestium (9).png'
         ],
-        logo: '📊',
+        logo: '<img src="imagenes/Gestium/gestiumLogo.webp" alt="Logo de Gestium">',
         related: ['vendora-scp', 'lookerapp']
     },
     {
         id: 'agendaplus',
         name: 'AgendaPlus',
         tagline: 'Plataforma inteligente de turnos',
-        description: 'Plataforma inteligente de reservas y gestión de turnos diseñada para profesionales y negocios de servicios. Permite administrar horarios, clientes, reservas y notificaciones en tiempo real, adaptándose a rubros como barberías, peluquerías, spas, tatuadores, manicuristas, peluquerías caninas y más.',        tech: ['React', 'Vite', 'Firebase', 'Firestore', 'Cloudflare Workers'],
+        description: 'Plataforma inteligente de reservas y gestión de turnos diseñada para profesionales y negocios de servicios. Permite administrar horarios, clientes, reservas y notificaciones en tiempo real, adaptándose a rubros como barberías, peluquerías, spas, tatuadores, manicuristas, peluquerías caninas y más.', tech: ['React', 'Vite', 'Firebase', 'Firestore', 'Cloudflare Workers'],
         year: '2026',
         images: [
             'imagenes/AgendaPlus/AgendaPlus (1).png',
@@ -133,7 +133,22 @@ const projects = [
         ],
         logo: '<img src="imagenes/AgendaPlus/logoAgendaPlus.webp" alt="Logo de AgendaPlus">',
         related: ['']
-    },   
+    },/*
+    {
+        id: 'siteo',
+        name: 'Siteo',
+        tagline: 'Tu sitio web, siempre al día, sin depender de nadie',
+        description: 'Una landing page profesional con panel de administración propio: cambiá textos, servicios, fotos de trabajos y hasta los colores del sitio cuando quieras, sin tocar código ni depender de un programador. Ideal para negocios de servicios que quieren tener presencia online moderna y mantenerla actualizada ellos mismos, con acceso privado y seguro para editar todo desde cualquier dispositivo.',
+        year: '2026',
+        images: [
+            'imagenes/Siteo/Siteo (1).png',
+            'imagenes/Siteo/Siteo (2).png',
+            'imagenes/Siteo/Siteo (3).png',
+            'imagenes/Siteo/Siteo (4).png'
+        ],
+        logo: '<img src="imagenes/Siteo/logoSiteo.webp" alt="Logo de Siteo">',
+        related: ['']
+    }*/
 ];
 
 const clients = [
@@ -145,6 +160,14 @@ const clients = [
         ],
         logo: "imagenes/Clientes/logoMIT.png",
         descripcion: "Estampados y Sublimaciones"
+    },
+    {
+        nombre: "Casa Nissi",
+        sistemas: [
+            { nombre: "Vendora", url: "https://casanissi.com.ar" },
+        ],
+        logo: "imagenes/Clientes/logoNissi.png",
+        descripcion: "Repuestos y Refrigeración"
     }
 ];
 
@@ -221,18 +244,18 @@ function renderHome() {
                     ${clients.map(client => `
                         <div class="client-card">
                             <div class="client-logo">
-                                ${client.logo.startsWith('imagenes/') 
-                                    ? `<img src="${client.logo}" alt="${client.nombre}">` 
-                                    : `<div class="client-logo-placeholder">${client.logo}</div>`}
+                                ${client.logo.startsWith('imagenes/')
+            ? `<img src="${client.logo}" alt="${client.nombre}">`
+            : `<div class="client-logo-placeholder">${client.logo}</div>`}
                             </div>
                             <div class="client-content">
                                 <h3 class="client-name">${client.nombre}</h3>
                                 <div class="client-systems">
-                                    ${client.sistemas.map(sistema => 
-                                        sistema.url 
-                                            ? `<a href="${sistema.url}" target="_blank" rel="noopener" class="system-badge">${sistema.nombre}</a>`
-                                            : `<span class="system-badge">${sistema.nombre}</span>`
-                                    ).join('')}
+                                    ${client.sistemas.map(sistema =>
+                sistema.url
+                    ? `<a href="${sistema.url}" target="_blank" rel="noopener" class="system-badge">${sistema.nombre}</a>`
+                    : `<span class="system-badge">${sistema.nombre}</span>`
+            ).join('')}
                                 </div>
                                 <p class="client-description">${client.descripcion}</p>
                             </div>
@@ -263,7 +286,7 @@ function parseDescription(text) {
 
 function renderProject(projectId) {
     const project = projects.find(p => p.id === projectId);
-    
+
     if (!project) {
         navigate('/');
         return '';
@@ -340,9 +363,9 @@ function renderProject(projectId) {
                     <h2>Proyectos relacionados</h2>
                     <div class="related-grid">
                         ${project.related.map(relId => {
-                            const rel = projects.find(p => p.id === relId);
-                            if (!rel) return '';
-                            return `
+        const rel = projects.find(p => p.id === relId);
+        if (!rel) return '';
+        return `
                                 <button class="related-card" data-project="${rel.id}">
                                     <div class="related-card-logo">${rel.logo}</div>
                                     <div class="related-card-info">
@@ -354,7 +377,7 @@ function renderProject(projectId) {
                                     </svg>
                                 </button>
                             `;
-                        }).join('')}
+    }).join('')}
                     </div>
                 </div>
                 ` : ''}
@@ -366,7 +389,7 @@ function renderProject(projectId) {
 function renderPage() {
     const app = document.getElementById('app');
     const path = window.location.pathname;
-    
+
     if (path === '/' || path === '/index.html') {
         app.innerHTML = renderHome();
         attachHomeListeners();
@@ -399,7 +422,7 @@ function attachGalleryListeners() {
     let currentSlide = 0;
     const slides = document.querySelectorAll('.gallery-slide');
     const thumbs = document.querySelectorAll('.gallery-thumb');
-    
+
     function showSlide(index) {
         if (index >= slides.length) currentSlide = 0;
         else if (index < 0) currentSlide = slides.length - 1;
@@ -407,7 +430,7 @@ function attachGalleryListeners() {
 
         slides.forEach(s => s.classList.remove('active'));
         thumbs.forEach(t => t.classList.remove('active'));
-        
+
         slides[currentSlide].classList.add('active');
         thumbs[currentSlide].classList.add('active');
     }
