@@ -171,9 +171,14 @@ const clients = [
     }
 ];
 
-function navigate(path) {
-    history.pushState(null, null, path);
-    renderPage();
+// Rutas por hash (#/proyecto): GitHub Pages no reescribe rutas en el servidor.
+let currentView = null;
+let hasInternalHistory = false;
+let onGalleryKey = () => {};
+
+function navigate(projectId) {
+    hasInternalHistory = true;
+    location.hash = '#/' + projectId;
 }
 
 function renderHome() {
@@ -288,14 +293,13 @@ function renderProject(projectId) {
     const project = projects.find(p => p.id === projectId);
 
     if (!project) {
-        navigate('/');
         return '';
     }
 
     return `
         <div class="project-page">
             <div class="project-page-header">
-                <button class="back-button" onclick="history.back()">
+                <button class="back-button">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 10H5M10 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -358,7 +362,7 @@ function renderProject(projectId) {
                     </div>
                 </div>
 
-                ${project.related && project.related.length > 0 ? `
+                ${project.related && project.related.some(id => projects.some(p => p.id === id)) ? `
                 <div class="project-page-related">
                     <h2>Proyectos relacionados</h2>
                     <div class="related-grid">
@@ -388,25 +392,41 @@ function renderProject(projectId) {
 
 function renderPage() {
     const app = document.getElementById('app');
-    const path = window.location.pathname;
+    const hash = window.location.hash;
+    let projectId = hash.startsWith('#/') ? hash.slice(2) : '';
 
-    if (path === '/' || path === '/index.html') {
-        app.innerHTML = renderHome();
-        attachHomeListeners();
-    } else {
-        const projectId = path.replace('/', '');
-        app.innerHTML = renderProject(projectId);
-        attachGalleryListeners();
+    if (projectId && !projects.some(p => p.id === projectId)) {
+        history.replaceState(null, '', '#/');
+        projectId = '';
     }
 
-    animateOnScroll();
+    const view = projectId || 'home';
+    if (view !== currentView) {
+        currentView = view;
+        onGalleryKey = () => {};
+
+        if (projectId) {
+            app.innerHTML = renderProject(projectId);
+            attachGalleryListeners();
+        } else {
+            app.innerHTML = renderHome();
+            attachHomeListeners();
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        animateOnScroll();
+    }
+
+    // Anclas de sección (#proyectos, #clientes)
+    if (!projectId && hash.length > 1 && !hash.startsWith('#/')) {
+        document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
 }
 
 function attachHomeListeners() {
     document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const projectId = e.currentTarget.dataset.project;
-            navigate('/' + projectId);
+            navigate(projectId);
         });
     });
 }
@@ -415,8 +435,13 @@ function attachGalleryListeners() {
     // Related project buttons (sidebar cards + inline links)
     document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', (e) => {
-            navigate('/' + e.currentTarget.dataset.project);
+            navigate(e.currentTarget.dataset.project);
         });
+    });
+
+    document.querySelector('.back-button')?.addEventListener('click', () => {
+        if (hasInternalHistory) history.back();
+        else location.hash = '#/';
     });
 
     let currentSlide = 0;
@@ -447,10 +472,10 @@ function attachGalleryListeners() {
         thumb.addEventListener('click', () => showSlide(index));
     });
 
-    document.addEventListener('keydown', (e) => {
+    onGalleryKey = (e) => {
         if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
         if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
-    });
+    };
 }
 
 function animateOnScroll() {
@@ -467,12 +492,6 @@ function animateOnScroll() {
     });
 }
 
-window.addEventListener('popstate', renderPage);
-document.addEventListener('DOMContentLoaded', renderPage);
-
-document.addEventListener('click', (e) => {
-    if (e.target.matches('[data-link]')) {
-        e.preventDefault();
-        navigate(e.target.href);
-    }
-});
+document.addEventListener('keydown', (e) => onGalleryKey(e));
+window.addEventListener('hashchange', renderPage);
+renderPage();

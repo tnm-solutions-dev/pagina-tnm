@@ -1,15 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redirigiendo — TNM Solutions</title>
-  <script>
-    (function () {
-      var path = window.location.pathname.replace(/^\\/+|\\/+$/g, '');
-      window.location.replace(path ? '/#/' + encodeURIComponent(path) : '/#/');
-    })();
-  </script>
+    <meta charset="UTF-8">
+    <title>TNM Solutions</title>
+    <script>
+        // Redirige enlaces viejos (/menumaster o /pagina-tnm/menumaster) a /#/menumaster
+        const id = location.pathname.replace(/^\/pagina-tnm/, '').replace(/^\/+|\/+$/g, '');
+        location.replace('/#/' + id);
+    </script>
 </head>
-<body><p>Redirigiendo… <a href="/">Volver al inicio</a></p></body>
+<body><a href="/">Ir al inicio</a></body>
 </html>

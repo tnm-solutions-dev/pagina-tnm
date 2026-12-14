@@ -1,15 +1,18 @@
-# Publicar TNM Solutions en GitHub Pages
+# Publicar en GitHub Pages con tnmsolutions.dev.ar
 
-Este repositorio se publica como **sitio de proyecto** desde `main` / raíz.
+## Repositorio
+1. Subir el contenido de esta carpeta a la raíz del repositorio (incluidos `CNAME`, `404.html` y `.nojekyll`).
+2. Settings → Pages → Deploy from a branch → `main` / `(root)`.
+3. En "Custom domain" escribir `tnmsolutions.dev.ar` y guardar.
+4. Cuando termine el chequeo DNS, activar "Enforce HTTPS".
 
-URL: https://tnm-solutions-dev.github.io/pagina-tnm/
+## DNS
+| Tipo  | Nombre | Valor |
+|-------|--------|-------|
+| A     | @      | 185.199.108.153 |
+| A     | @      | 185.199.109.153 |
+| A     | @      | 185.199.110.153 |
+| A     | @      | 185.199.111.153 |
+| CNAME | www    | tnm-solutions-dev.github.io |
 
-## Publicación
-1. Mantener `index.html`, `app.js`, `styles.css`, `.nojekyll` y `imagenes/` en la raíz del repositorio `pagina-tnm`.
-2. En Settings → Pages, elegir **Deploy from a branch**.
-3. Seleccionar `main` y `/(root)`.
-4. Guardar y esperar que el workflow de Pages termine correctamente.
-
-El `<base href="/pagina-tnm/">` es intencional: hace que CSS, JavaScript e imágenes se resuelvan dentro del subdirectorio del proyecto. El enrutamiento de proyectos usa hash (`#/menumaster`) para que recargar no solicite rutas inexistentes al servidor.
-
-No publicar este proyecto en `https://tnm-solutions-dev.github.io/` salvo que se copie a un repositorio llamado `tnm-solutions-dev.github.io`.
+Borrar cualquier otro registro A, AAAA, ALIAS o redirección web en `@` y `www`.
