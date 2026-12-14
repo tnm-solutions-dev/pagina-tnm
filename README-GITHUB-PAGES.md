@@ -1,24 +1,11 @@
 # TNM Solutions — GitHub Pages
 
-Esta versión utiliza **hash routing** para que las páginas de proyectos funcionen en GitHub Pages sin reglas de reescritura del servidor.
+La URL `https://tnm-solutions-dev.github.io/` es un sitio de usuario. El repositorio debe llamarse exactamente `tnm-solutions-dev.github.io`.
 
-## Publicar
+## Publicación correcta
+1. Descomprimí el ZIP.
+2. Subí **todo el contenido de esta carpeta directamente a la raíz del repositorio**. `index.html`, `app.js`, `styles.css`, `404.html` y `imagenes/` deben quedar en el primer nivel. No subas una carpeta contenedora.
+3. En GitHub: **Settings → Pages → Deploy from a branch**.
+4. Elegí `main` y `/(root)`, guardá y esperá a que termine el workflow.
 
-1. Subí el contenido de esta carpeta a la raíz de un repositorio de GitHub (por ejemplo, `tnm-portfolio`).
-2. En GitHub, abrí **Settings → Pages**.
-3. En **Build and deployment**, elegí **Deploy from a branch**.
-4. Seleccioná la rama `main` y la carpeta `/(root)`, y guardá.
-5. Esperá a que termine el despliegue. GitHub mostrará la URL pública en esa misma sección.
-
-No hace falta configurar un build ni instalar dependencias: es un sitio estático.
-
-## Navegación
-
-- Inicio: `https://USUARIO.github.io/REPOSITORIO/`
-- Proyecto: `https://USUARIO.github.io/REPOSITORIO/#/menumaster`
-
-Los nombres de usuario y repositorio son ejemplos; reemplazalos por los tuyos.
-
-## Dominio personalizado (opcional)
-
-En **Settings → Pages → Custom domain**, ingresá tu dominio y configurá los registros DNS que indica GitHub. Activá **Enforce HTTPS** cuando esté disponible.
+No necesita Node, npm ni build. Las fichas usan hash routing, por ejemplo `https://tnm-solutions-dev.github.io/#/menumaster`, por lo que recargar no genera un 404 del servidor.

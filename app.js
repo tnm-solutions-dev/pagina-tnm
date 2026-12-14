@@ -171,17 +171,12 @@ const clients = [
     }
 ];
 
-// GitHub Pages no permite reglas de rewrite para rutas SPA.
-// Usamos hash routing: https://usuario.github.io/repositorio/#/proyecto
+// Hash routing: GitHub Pages siempre sirve index.html al recargar una ficha.
 function navigate(path = '') {
-    const projectId = String(path).replace(/^\/+|\/+$/g, '');
-    const nextHash = projectId ? `#/${projectId}` : '';
-
-    if (window.location.hash !== nextHash) {
-        window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
-    }
-
-    renderPage();
+    const projectId = String(path).replace(/^\/+|\/+$/g, '').replace(/^#\/?/, '');
+    const nextHash = projectId ? `#/${projectId}` : '#/';
+    if (window.location.hash !== nextHash) window.location.hash = nextHash;
+    else renderPage();
     window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -304,7 +299,7 @@ function renderProject(projectId) {
     return `
         <div class="project-page">
             <div class="project-page-header">
-                <button class="back-button" onclick="history.back()">
+                <button class="back-button" data-link>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 10H5M10 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -397,8 +392,9 @@ function renderProject(projectId) {
 
 function renderPage() {
     const app = document.getElementById('app');
-    const hash = window.location.hash;
-    const projectId = hash.startsWith('#/') ? hash.slice(2).split(/[?&]/)[0] : '';
+    const projectId = window.location.hash.startsWith('#/')
+        ? window.location.hash.slice(2).split(/[?&]/)[0]
+        : '';
 
     if (!projectId) {
         app.innerHTML = renderHome();
@@ -407,8 +403,9 @@ function renderPage() {
         app.innerHTML = renderProject(projectId);
         attachGalleryListeners();
     } else {
-        navigate('');
-        return;
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/`);
+        app.innerHTML = renderHome();
+        attachHomeListeners();
     }
 
     animateOnScroll();
@@ -479,27 +476,30 @@ function animateOnScroll() {
     });
 }
 
-window.addEventListener('popstate', renderPage);
 window.addEventListener('hashchange', renderPage);
-document.addEventListener('DOMContentLoaded', renderPage);
 
-document.addEventListener('click', (e) => {
-    if (e.target.matches('[data-link]')) {
-        e.preventDefault();
-        navigate('');
-    }
-});
-
-
-// Desde una ficha de proyecto, los enlaces del menú vuelven al inicio
-// y desplazan hasta la sección correspondiente.
-document.querySelectorAll('[data-home-section]').forEach(link => {
-    link.addEventListener('click', (event) => {
+document.addEventListener('click', (event) => {
+    const homeLink = event.target.closest('[data-link]');
+    if (homeLink) {
         event.preventDefault();
-        const sectionId = link.getAttribute('href').slice(1);
         navigate('');
+        return;
+    }
+
+    const sectionLink = event.target.closest('[data-home-section]');
+    if (sectionLink) {
+        event.preventDefault();
+        const sectionId = sectionLink.getAttribute('href').slice(1);
+        if (window.location.hash !== '#/') navigate('');
+        else renderPage();
         requestAnimationFrame(() => {
             document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
         });
-    });
+    }
 });
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderPage, { once: true });
+} else {
+    renderPage();
+}
