@@ -40,9 +40,9 @@ const projects = [
         name: 'LookerApp',
         tagline: 'LookerApp: Mirá, elegí y gestioná',
         description: 'Plataforma integral para crear catálogos y cartas digitales de alto impacto. Con LookerApp, los negocios centralizan su inventario en un panel profesional y lo exhiben mediante una interfaz pública optimizada. Una solución Cloud-native que permite configurar tu identidad de marca y servir tus productos al instante, sin servidores ni complicaciones.',
-        type: 'Web App',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
         year: '2026',
+        type: 'Web App',
         images: [
             'imagenes/LookerApp/LookerApp-1.png',
             'imagenes/LookerApp/LookerApp-2.png',
@@ -64,8 +64,8 @@ const projects = [
         tagline: 'Tu tienda online completa',
         description: 'Plataforma de comercio electrónico full-stack que incluye un panel de administración avanzado y una tienda online moderna. Permite a cualquier negocio crear su propia tienda en línea con gestión de productos, pedidos, pagos integrados (Mercado Pago, UALA, Modo), y diseño completamente personalizable.',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
-        type: 'Web App',
         year: '2026',
+        type: 'Web App',
         images: [
             'imagenes/Vendora/Vendora (1).png',
             'imagenes/Vendora/Vendora (2).png',
@@ -188,6 +188,11 @@ function navigate(projectId) {
     location.hash = '#/' + projectId;
 }
 
+// Convierte "Web App, Android App" en una etiqueta por cada tipo
+function renderTypes(type = 'Web App') {
+    return type.split(',').map(t => `<span class="project-tag">${t.trim()}</span>`).join('');
+}
+
 function renderHome() {
     return `
         <header class="hero">
@@ -228,7 +233,7 @@ function renderHome() {
                             </div>
                             <div class="project-content">
                                 <div class="project-meta">
-                                    <span class="project-tag">${project.type}</span>
+                                    <div class="project-types">${renderTypes(project.type)}</div>
                                     <span class="project-year">${project.year}</span>
                                 </div>
                                 <h3 class="project-title" id="${project.id}">${project.name}</h3>
@@ -320,7 +325,7 @@ function renderProject(projectId) {
                     <h1 class="project-page-title">${project.name}</h1>
                     <p class="project-page-subtitle">${project.tagline}</p>
                     <div class="project-page-meta">
-                        <span class="project-tag">Web App</span>
+                        <div class="project-types">${renderTypes(project.type)}</div>
                         <span class="project-year">${project.year}</span>
                     </div>
                 </div>
