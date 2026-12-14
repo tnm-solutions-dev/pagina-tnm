@@ -171,13 +171,9 @@ const clients = [
     }
 ];
 
-// Hash routing: GitHub Pages siempre sirve index.html al recargar una ficha.
-function navigate(path = '') {
-    const projectId = String(path).replace(/^\/+|\/+$/g, '').replace(/^#\/?/, '');
-    const nextHash = projectId ? `#/${projectId}` : '#/';
-    if (window.location.hash !== nextHash) window.location.hash = nextHash;
-    else renderPage();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+function navigate(path) {
+    history.pushState(null, null, path);
+    renderPage();
 }
 
 function renderHome() {
@@ -299,7 +295,7 @@ function renderProject(projectId) {
     return `
         <div class="project-page">
             <div class="project-page-header">
-                <button class="back-button" data-link>
+                <button class="back-button" onclick="history.back()">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                         <path d="M15 10H5M10 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -392,20 +388,15 @@ function renderProject(projectId) {
 
 function renderPage() {
     const app = document.getElementById('app');
-    const projectId = window.location.hash.startsWith('#/')
-        ? window.location.hash.slice(2).split(/[?&]/)[0]
-        : '';
+    const path = window.location.pathname;
 
-    if (!projectId) {
+    if (path === '/' || path === '/index.html') {
         app.innerHTML = renderHome();
         attachHomeListeners();
-    } else if (projects.some(project => project.id === projectId)) {
+    } else {
+        const projectId = path.replace('/', '');
         app.innerHTML = renderProject(projectId);
         attachGalleryListeners();
-    } else {
-        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/`);
-        app.innerHTML = renderHome();
-        attachHomeListeners();
     }
 
     animateOnScroll();
@@ -415,7 +406,7 @@ function attachHomeListeners() {
     document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const projectId = e.currentTarget.dataset.project;
-            navigate(projectId);
+            navigate('/' + projectId);
         });
     });
 }
@@ -424,7 +415,7 @@ function attachGalleryListeners() {
     // Related project buttons (sidebar cards + inline links)
     document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', (e) => {
-            navigate(e.currentTarget.dataset.project);
+            navigate('/' + e.currentTarget.dataset.project);
         });
     });
 
@@ -476,30 +467,12 @@ function animateOnScroll() {
     });
 }
 
-window.addEventListener('hashchange', renderPage);
+window.addEventListener('popstate', renderPage);
+document.addEventListener('DOMContentLoaded', renderPage);
 
-document.addEventListener('click', (event) => {
-    const homeLink = event.target.closest('[data-link]');
-    if (homeLink) {
-        event.preventDefault();
-        navigate('');
-        return;
-    }
-
-    const sectionLink = event.target.closest('[data-home-section]');
-    if (sectionLink) {
-        event.preventDefault();
-        const sectionId = sectionLink.getAttribute('href').slice(1);
-        if (window.location.hash !== '#/') navigate('');
-        else renderPage();
-        requestAnimationFrame(() => {
-            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-        });
+document.addEventListener('click', (e) => {
+    if (e.target.matches('[data-link]')) {
+        e.preventDefault();
+        navigate(e.target.href);
     }
 });
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderPage, { once: true });
-} else {
-    renderPage();
-}

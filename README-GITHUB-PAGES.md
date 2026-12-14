@@ -1,11 +1,15 @@
-# TNM Solutions — GitHub Pages
+# Publicar TNM Solutions en GitHub Pages
 
-La URL `https://tnm-solutions-dev.github.io/` es un sitio de usuario. El repositorio debe llamarse exactamente `tnm-solutions-dev.github.io`.
+Este repositorio se publica como **sitio de proyecto** desde `main` / raíz.
 
-## Publicación correcta
-1. Descomprimí el ZIP.
-2. Subí **todo el contenido de esta carpeta directamente a la raíz del repositorio**. `index.html`, `app.js`, `styles.css`, `404.html` y `imagenes/` deben quedar en el primer nivel. No subas una carpeta contenedora.
-3. En GitHub: **Settings → Pages → Deploy from a branch**.
-4. Elegí `main` y `/(root)`, guardá y esperá a que termine el workflow.
+URL: https://tnm-solutions-dev.github.io/pagina-tnm/
 
-No necesita Node, npm ni build. Las fichas usan hash routing, por ejemplo `https://tnm-solutions-dev.github.io/#/menumaster`, por lo que recargar no genera un 404 del servidor.
+## Publicación
+1. Mantener `index.html`, `app.js`, `styles.css`, `.nojekyll` y `imagenes/` en la raíz del repositorio `pagina-tnm`.
+2. En Settings → Pages, elegir **Deploy from a branch**.
+3. Seleccionar `main` y `/(root)`.
+4. Guardar y esperar que el workflow de Pages termine correctamente.
+
+El `<base href="/pagina-tnm/">` es intencional: hace que CSS, JavaScript e imágenes se resuelvan dentro del subdirectorio del proyecto. El enrutamiento de proyectos usa hash (`#/menumaster`) para que recargar no solicite rutas inexistentes al servidor.
+
+No publicar este proyecto en `https://tnm-solutions-dev.github.io/` salvo que se copie a un repositorio llamado `tnm-solutions-dev.github.io`.
