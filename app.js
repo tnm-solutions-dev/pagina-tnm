@@ -171,9 +171,18 @@ const clients = [
     }
 ];
 
-function navigate(path) {
-    history.pushState(null, null, path);
+// GitHub Pages no permite reglas de rewrite para rutas SPA.
+// Usamos hash routing: https://usuario.github.io/repositorio/#/proyecto
+function navigate(path = '') {
+    const projectId = String(path).replace(/^\/+|\/+$/g, '');
+    const nextHash = projectId ? `#/${projectId}` : '';
+
+    if (window.location.hash !== nextHash) {
+        window.history.pushState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`);
+    }
+
     renderPage();
+    window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 function renderHome() {
@@ -388,15 +397,18 @@ function renderProject(projectId) {
 
 function renderPage() {
     const app = document.getElementById('app');
-    const path = window.location.pathname;
+    const hash = window.location.hash;
+    const projectId = hash.startsWith('#/') ? hash.slice(2).split(/[?&]/)[0] : '';
 
-    if (path === '/' || path === '/index.html') {
+    if (!projectId) {
         app.innerHTML = renderHome();
         attachHomeListeners();
-    } else {
-        const projectId = path.replace('/', '');
+    } else if (projects.some(project => project.id === projectId)) {
         app.innerHTML = renderProject(projectId);
         attachGalleryListeners();
+    } else {
+        navigate('');
+        return;
     }
 
     animateOnScroll();
@@ -406,7 +418,7 @@ function attachHomeListeners() {
     document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', (e) => {
             const projectId = e.currentTarget.dataset.project;
-            navigate('/' + projectId);
+            navigate(projectId);
         });
     });
 }
@@ -415,7 +427,7 @@ function attachGalleryListeners() {
     // Related project buttons (sidebar cards + inline links)
     document.querySelectorAll('[data-project]').forEach(btn => {
         btn.addEventListener('click', (e) => {
-            navigate('/' + e.currentTarget.dataset.project);
+            navigate(e.currentTarget.dataset.project);
         });
     });
 
@@ -468,11 +480,26 @@ function animateOnScroll() {
 }
 
 window.addEventListener('popstate', renderPage);
+window.addEventListener('hashchange', renderPage);
 document.addEventListener('DOMContentLoaded', renderPage);
 
 document.addEventListener('click', (e) => {
     if (e.target.matches('[data-link]')) {
         e.preventDefault();
-        navigate(e.target.href);
+        navigate('');
     }
+});
+
+
+// Desde una ficha de proyecto, los enlaces del menú vuelven al inicio
+// y desplazan hasta la sección correspondiente.
+document.querySelectorAll('[data-home-section]').forEach(link => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const sectionId = link.getAttribute('href').slice(1);
+        navigate('');
+        requestAnimationFrame(() => {
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        });
+    });
 });
