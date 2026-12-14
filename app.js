@@ -6,6 +6,7 @@ const projects = [
         description: 'Plataforma completa de gestión de pedidos para cantinas empresariales y establecimientos de comida. Interfaz intuitiva para clientes y panel administrativo robusto con métricas en tiempo real, gestión de inventario y análisis de tendencias de consumo.',
         tech: ['React', 'TypeScript', 'Firebase', 'Material-UI'],
         year: '2026',
+        type: 'Web App',
         images: [
             'imagenes/mMaster/mMaster-1.png',
             'imagenes/mMaster/mMaster-2.png',
@@ -22,6 +23,7 @@ const projects = [
         description: 'Plataforma web moderna que digitaliza la gestión completa de pedidos de viandas para empresas. Permite a los administradores configurar menús diarios y a los empleados realizar sus pedidos de forma simple e intuitiva, incluyendo confirmación de entregas sin necesidad de autenticación.',
         tech: ['React', 'Vite', 'Firebase', 'Cloudflare Workers'],
         year: '2026',
+        type: 'Web App',
         images: [
             'imagenes/Viandify/viandify-1.png',
             'imagenes/Viandify/viandify-2.png',
@@ -38,6 +40,7 @@ const projects = [
         name: 'LookerApp',
         tagline: 'LookerApp: Mirá, elegí y gestioná',
         description: 'Plataforma integral para crear catálogos y cartas digitales de alto impacto. Con LookerApp, los negocios centralizan su inventario en un panel profesional y lo exhiben mediante una interfaz pública optimizada. Una solución Cloud-native que permite configurar tu identidad de marca y servir tus productos al instante, sin servidores ni complicaciones.',
+        type: 'Web App',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
         year: '2026',
         images: [
@@ -61,6 +64,7 @@ const projects = [
         tagline: 'Tu tienda online completa',
         description: 'Plataforma de comercio electrónico full-stack que incluye un panel de administración avanzado y una tienda online moderna. Permite a cualquier negocio crear su propia tienda en línea con gestión de productos, pedidos, pagos integrados (Mercado Pago, UALA, Modo), y diseño completamente personalizable.',
         tech: ['React', 'Vite', 'Firebase', 'TailwindCSS'],
+        type: 'Web App',
         year: '2026',
         images: [
             'imagenes/Vendora/Vendora (1).png',
@@ -102,6 +106,7 @@ const projects = [
         description: 'Sistema integral de gestión empresarial que centraliza operaciones, inventario, ventas y reportes. Diseñado para pequeñas y medianas empresas que buscan optimizar sus procesos administrativos con una solución moderna y escalable.',
         tech: ['React', 'TypeScript', 'Firebase', 'Material-UI'],
         year: '2026',
+        type: 'Web App, Android App, Windows App',
         images: [
             'imagenes/Gestium/Gestium (1).png',
             'imagenes/Gestium/Gestium (2).png',
@@ -122,6 +127,7 @@ const projects = [
         tagline: 'Plataforma inteligente de turnos',
         description: 'Plataforma inteligente de reservas y gestión de turnos diseñada para profesionales y negocios de servicios. Permite administrar horarios, clientes, reservas y notificaciones en tiempo real, adaptándose a rubros como barberías, peluquerías, spas, tatuadores, manicuristas, peluquerías caninas y más.', tech: ['React', 'Vite', 'Firebase', 'Firestore', 'Cloudflare Workers'],
         year: '2026',
+        type: 'Web App',
         images: [
             'imagenes/AgendaPlus/AgendaPlus (1).png',
             'imagenes/AgendaPlus/AgendaPlus (2).png',
@@ -140,6 +146,7 @@ const projects = [
         tagline: 'Tu sitio web, siempre al día, sin depender de nadie',
         description: 'Una landing page profesional con panel de administración propio: cambiá textos, servicios, fotos de trabajos y hasta los colores del sitio cuando quieras, sin tocar código ni depender de un programador. Ideal para negocios de servicios que quieren tener presencia online moderna y mantenerla actualizada ellos mismos, con acceso privado y seguro para editar todo desde cualquier dispositivo.',
         year: '2026',
+        type: 'Web Site',
         images: [
             'imagenes/Siteo/Siteo (1).png',
             'imagenes/Siteo/Siteo (2).png',
@@ -221,7 +228,7 @@ function renderHome() {
                             </div>
                             <div class="project-content">
                                 <div class="project-meta">
-                                    <span class="project-tag">Web App</span>
+                                    <span class="project-tag">${project.type}</span>
                                     <span class="project-year">${project.year}</span>
                                 </div>
                                 <h3 class="project-title" id="${project.id}">${project.name}</h3>
