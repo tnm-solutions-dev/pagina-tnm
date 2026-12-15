@@ -1,5 +1,24 @@
 const projects = [
     {
+        id: 'quiensuena',
+        name: '¿Quién Suena Primero?',
+        tagline: 'El juego musical para tu evento',
+        description: 'Juego musical en vivo para eventos: suena una canción y los participantes compiten desde sus celulares por reconocerla primero. La partida se proyecta en una pantalla compartida y se controla desde un panel de administración, con biblioteca de canciones propia. Se ofrece como servicio de alquiler por evento: consultá disponibilidad y precios en su sitio.',
+        tech: ['Node.js', 'Express', 'WebSockets', 'Oracle Cloud'],
+        year: '2026',
+        type: 'Web App',
+        url: 'https://quiensuena.dev.ar',
+        urlLabel: 'quiensuena.dev.ar',
+        images: [
+            'imagenes/QuienSuena/QuienSuena-1.png',
+            'imagenes/QuienSuena/QuienSuena-2.png',
+            'imagenes/QuienSuena/QuienSuena-3.png',
+            'imagenes/QuienSuena/QuienSuena-4.png'
+        ],
+        logo: '<img src="imagenes/QuienSuena/logoQuienSuena.svg" alt="Logo de ¿Quién Suena Primero?">',
+        related: ['menumaster', 'lookerapp']
+    },
+    {
         id: 'menumaster',
         name: 'MenuMaster',
         tagline: 'Sistema completo de gestión de pedidos',
@@ -189,6 +208,8 @@ function navigate(projectId) {
 }
 
 // Convierte "Web App, Android App" en una etiqueta por cada tipo
+const EXT = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 function renderTypes(type = 'Web App') {
     return type.split(',').map(t => `<span class="project-tag">${t.trim()}</span>`).join('');
 }
@@ -244,6 +265,7 @@ function renderHome() {
                                         <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                 </button>
+                                ${project.url ? `<a class="project-link project-link-sm" href="${project.url}" target="_blank" rel="noopener">Visitar sitio ${EXT}</a>` : ''}
                             </div>
                         </article>
                     `).join('')}
@@ -328,6 +350,7 @@ function renderProject(projectId) {
                         <div class="project-types">${renderTypes(project.type)}</div>
                         <span class="project-year">${project.year}</span>
                     </div>
+                    ${project.url ? `<a class="project-link" href="${project.url}" target="_blank" rel="noopener">Visitar ${project.urlLabel || project.url} ${EXT}</a>` : ''}
                 </div>
 
                 <div class="project-page-description">

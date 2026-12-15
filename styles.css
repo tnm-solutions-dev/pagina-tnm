@@ -944,3 +944,9 @@ body {
 .project-page-meta .project-types {
     justify-content: center;
 }
+
+/* Enlace externo de proyectos (ej: servicio de alquiler) */
+.project-link{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;padding:.875rem 1.5rem;background:var(--color-accent);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;box-shadow:var(--shadow-lg);transition:var(--transition)}
+.project-link:hover{background:var(--color-accent-dark);transform:translateY(-2px)}
+.project-link-sm{margin:.75rem 0 0 .5rem;padding:.625rem 1.25rem;font-size:.875rem;border-radius:8px;background:transparent;color:var(--color-accent);border:1px solid var(--color-accent);box-shadow:none}
+.project-link-sm:hover{background:var(--color-accent);color:#fff}
